@@ -23,13 +23,11 @@ body{
     min-height:100vh;
     background:#050505;
     color:white;
-    font-family:Tahoma, Arial, sans-serif;
+    font-family:Tahoma,Arial,sans-serif;
     overflow-x:hidden;
 }
 
-/* =========================
-   INTRO / PASSWORD
-========================= */
+/* PASSWORD SCREEN */
 
 #intro{
     position:fixed;
@@ -44,9 +42,7 @@ body{
         rgba(255,40,100,.14),
         transparent 40%),
         #050505;
-    transition:
-        opacity 1.2s ease,
-        visibility 1.2s ease;
+    transition:opacity 1.2s ease,visibility 1.2s ease;
 }
 
 #intro.hide{
@@ -148,16 +144,11 @@ body{
     border:0;
     border-radius:30px;
     color:white;
-    background:linear-gradient(
-        135deg,
-        #ff416c,
-        #ff1744
-    );
+    background:linear-gradient(135deg,#ff416c,#ff1744);
     font-size:14px;
     font-weight:bold;
     cursor:pointer;
-    box-shadow:
-        0 15px 40px rgba(255,40,90,.25);
+    box-shadow:0 15px 40px rgba(255,40,90,.25);
     transition:.3s;
 }
 
@@ -180,14 +171,15 @@ body{
     padding-top:10px;
 }
 
-/* =========================
-   MAIN
-========================= */
+/* MAIN */
 
 #scene{
+    position:relative;
+    min-height:100vh;
     opacity:0;
     pointer-events:none;
     transition:opacity 1.5s ease;
+    isolation:isolate;
 }
 
 #scene.show{
@@ -195,16 +187,15 @@ body{
     pointer-events:auto;
 }
 
-/* =========================
-   VIDEO
-========================= */
+/* VIDEO */
 
 .video-background{
     position:fixed;
     inset:0;
-    z-index:-10;
+    z-index:0;
     overflow:hidden;
     background:#000;
+    pointer-events:none;
 }
 
 .video-background video{
@@ -213,6 +204,8 @@ body{
     height:100%;
     object-fit:cover;
     object-position:center;
+    z-index:0;
+    display:block;
 }
 
 .video-background::after{
@@ -225,11 +218,11 @@ body{
             rgba(0,0,0,.45),
             rgba(0,0,0,.55)
         );
+    z-index:1;
+    pointer-events:none;
 }
 
-/* =========================
-   HEARTS
-========================= */
+/* HEARTS */
 
 #hearts{
     position:fixed;
@@ -253,12 +246,15 @@ body{
         transform:translateY(0) rotate(0deg) scale(.7);
         opacity:0;
     }
+
     10%{
         opacity:.8;
     }
+
     90%{
         opacity:.8;
     }
+
     100%{
         transform:
             translateY(-115vh)
@@ -268,9 +264,7 @@ body{
     }
 }
 
-/* =========================
-   FLOATING PHOTOS
-========================= */
+/* FLOATING PHOTOS */
 
 #floatingPhotos{
     position:fixed;
@@ -287,8 +281,7 @@ body{
     object-fit:cover;
     border-radius:12px;
     border:2px solid rgba(255,255,255,.7);
-    box-shadow:
-        0 15px 40px rgba(0,0,0,.6);
+    box-shadow:0 15px 40px rgba(0,0,0,.6);
     opacity:.85;
     animation:photoFloat linear infinite;
 }
@@ -336,29 +329,24 @@ body{
 
 @keyframes photoFloat{
     0%,100%{
-        transform:
-            translateY(0)
-            rotate(-5deg);
+        transform:translateY(0) rotate(-5deg);
     }
 
     50%{
-        transform:
-            translateY(-35px)
-            rotate(5deg);
+        transform:translateY(-35px) rotate(5deg);
     }
 }
 
-/* =========================
-   HERO
-========================= */
+/* HERO */
 
 .hero{
     min-height:100vh;
+    position:relative;
+    z-index:5;
     display:flex;
     align-items:center;
     justify-content:center;
     text-align:center;
-    position:relative;
     padding:30px 20px;
 }
 
@@ -379,8 +367,7 @@ body{
     font-size:clamp(70px,20vw,150px);
     font-weight:300;
     line-height:1;
-    text-shadow:
-        0 10px 50px rgba(0,0,0,.6);
+    text-shadow:0 10px 50px rgba(0,0,0,.6);
 }
 
 .hero-line{
@@ -414,12 +401,11 @@ body{
     background:rgba(255,255,255,.5);
 }
 
-/* =========================
-   SECTIONS
-========================= */
+/* SECTIONS */
 
 .section{
     position:relative;
+    z-index:5;
     padding:110px 18px;
 }
 
@@ -448,9 +434,7 @@ body{
     margin-top:20px;
 }
 
-/* =========================
-   COUNTER
-========================= */
+/* COUNTER */
 
 .counter{
     margin-top:50px;
@@ -497,11 +481,11 @@ body{
     color:rgba(255,255,255,.45);
 }
 
-/* =========================
-   GALLERY
-========================= */
+/* GALLERY */
 
 .gallery-section{
+    position:relative;
+    z-index:5;
     padding:100px 15px;
 }
 
@@ -518,8 +502,7 @@ body{
     border-radius:16px;
     border:1px solid rgba(255,255,255,.15);
     background:rgba(255,255,255,.04);
-    box-shadow:
-        0 20px 50px rgba(0,0,0,.45);
+    box-shadow:0 20px 50px rgba(0,0,0,.45);
 }
 
 .gallery-card img{
@@ -534,11 +517,11 @@ body{
     transform:scale(1.05);
 }
 
-/* =========================
-   BIG MESSAGE
-========================= */
+/* MESSAGE */
 
 .message-section{
+    position:relative;
+    z-index:5;
     padding:120px 15px;
 }
 
@@ -555,8 +538,7 @@ body{
         );
     border:1px solid rgba(255,255,255,.14);
     backdrop-filter:blur(22px);
-    box-shadow:
-        0 30px 100px rgba(0,0,0,.5);
+    box-shadow:0 30px 100px rgba(0,0,0,.5);
 }
 
 .message-heart{
@@ -592,7 +574,9 @@ body{
 }
 
 @keyframes blink{
-    50%{opacity:0}
+    50%{
+        opacity:0;
+    }
 }
 
 .message-signature{
@@ -603,11 +587,11 @@ body{
     font-size:23px;
 }
 
-/* =========================
-   FINAL
-========================= */
+/* FINAL */
 
 .final{
+    position:relative;
+    z-index:5;
     min-height:85vh;
     display:flex;
     align-items:center;
@@ -646,9 +630,7 @@ body{
     animation:heartBeat 1.5s infinite;
 }
 
-/* =========================
-   MUSIC BUTTON
-========================= */
+/* MUSIC */
 
 #musicButton{
     position:fixed;
@@ -666,9 +648,7 @@ body{
     cursor:pointer;
 }
 
-/* =========================
-   MOBILE
-========================= */
+/* MOBILE */
 
 @media(max-width:600px){
 
@@ -715,9 +695,7 @@ body{
 
 <body>
 
-<!-- =========================
-     PASSWORD SCREEN
-========================= -->
+<!-- PASSWORD -->
 
 <div id="intro">
 
@@ -771,9 +749,7 @@ body{
 </div>
 
 
-<!-- =========================
-     MAIN SCENE
-========================= -->
+<!-- MAIN -->
 
 <div id="scene">
 
@@ -789,7 +765,7 @@ body{
             preload="auto"
         >
             <source
-                src="background.mp4"
+                src="./background.mp4"
                 type="video/mp4"
             >
         </video>
@@ -805,7 +781,7 @@ body{
         preload="auto"
     >
         <source
-            src="song.mp3"
+            src="./song.mp3"
             type="audio/mpeg"
         >
     </audio>
@@ -820,41 +796,12 @@ body{
 
     <div id="floatingPhotos">
 
-        <img
-            class="floating-photo"
-            src="photo1.jpg"
-            alt=""
-        >
-
-        <img
-            class="floating-photo"
-            src="photo2.jpg"
-            alt=""
-        >
-
-        <img
-            class="floating-photo"
-            src="photo3.jpg"
-            alt=""
-        >
-
-        <img
-            class="floating-photo"
-            src="photo4.jpg"
-            alt=""
-        >
-
-        <img
-            class="floating-photo"
-            src="photo5.jpg"
-            alt=""
-        >
-
-        <img
-            class="floating-photo"
-            src="photo6.jpg"
-            alt=""
-        >
+        <img class="floating-photo" src="./photo1.jpg" alt="">
+        <img class="floating-photo" src="./photo2.jpg" alt="">
+        <img class="floating-photo" src="./photo3.jpg" alt="">
+        <img class="floating-photo" src="./photo4.jpg" alt="">
+        <img class="floating-photo" src="./photo5.jpg" alt="">
+        <img class="floating-photo" src="./photo6.jpg" alt="">
 
     </div>
 
@@ -866,9 +813,7 @@ body{
     </button>
 
 
-    <!-- =========================
-         HERO
-    ========================= -->
+    <!-- HERO -->
 
     <main>
 
@@ -904,9 +849,7 @@ body{
         </section>
 
 
-        <!-- =========================
-             COUNTER
-        ========================= -->
+        <!-- COUNTER -->
 
         <section class="section">
 
@@ -924,127 +867,51 @@ body{
                     من اللحظة اللي بدأت فيها حكايتنا
                 </p>
 
-
                 <div class="counter">
 
                     <div class="counter-box">
-
-                        <div
-                            class="counter-number"
-                            id="years"
-                        >
-                            0
-                        </div>
-
-                        <div class="counter-label">
-                            YEARS
-                        </div>
-
+                        <div class="counter-number" id="years">0</div>
+                        <div class="counter-label">YEARS</div>
                     </div>
 
-
                     <div class="counter-box">
-
-                        <div
-                            class="counter-number"
-                            id="months"
-                        >
-                            0
-                        </div>
-
-                        <div class="counter-label">
-                            MONTHS
-                        </div>
-
+                        <div class="counter-number" id="months">0</div>
+                        <div class="counter-label">MONTHS</div>
                     </div>
 
-
                     <div class="counter-box">
-
-                        <div
-                            class="counter-number"
-                            id="days"
-                        >
-                            0
-                        </div>
-
-                        <div class="counter-label">
-                            DAYS
-                        </div>
-
+                        <div class="counter-number" id="days">0</div>
+                        <div class="counter-label">DAYS</div>
                     </div>
 
-
                     <div class="counter-box">
-
-                        <div
-                            class="counter-number"
-                            id="hours"
-                        >
-                            0
-                        </div>
-
-                        <div class="counter-label">
-                            HOURS
-                        </div>
-
+                        <div class="counter-number" id="hours">0</div>
+                        <div class="counter-label">HOURS</div>
                     </div>
 
-
                     <div class="counter-box">
-
-                        <div
-                            class="counter-number"
-                            id="minutes"
-                        >
-                            0
-                        </div>
-
-                        <div class="counter-label">
-                            MINUTES
-                        </div>
-
+                        <div class="counter-number" id="minutes">0</div>
+                        <div class="counter-label">MINUTES</div>
                     </div>
 
-
                     <div class="counter-box">
-
-                        <div
-                            class="counter-number"
-                            id="seconds"
-                        >
-                            0
-                        </div>
-
-                        <div class="counter-label">
-                            SECONDS
-                        </div>
-
+                        <div class="counter-number" id="seconds">0</div>
+                        <div class="counter-label">SECONDS</div>
                     </div>
 
                 </div>
-
 
                 <div class="total-days">
-
                     ❤️ عشنا مع بعض لحد دلوقتي
-
-                    <strong id="totalDays">
-                        0
-                    </strong>
-
+                    <strong id="totalDays">0</strong>
                     يوم
-
                 </div>
 
-
                 <div class="start-date">
-
                     بدأ كل ده يوم
                     <strong>
                         22 نوفمبر 2024 — 11:24 PM
                     </strong>
-
                 </div>
 
             </div>
@@ -1052,9 +919,7 @@ body{
         </section>
 
 
-        <!-- =========================
-             GALLERY
-        ========================= -->
+        <!-- GALLERY -->
 
         <section class="gallery-section">
 
@@ -1069,34 +934,33 @@ body{
                 </h2>
 
                 <p class="section-subtitle">
-                    كل صوره من دول ف هي كانت متصوره فعلا ب حب و حتي اللي اتعملت اتعملت ب حب♥️...
+                    كام لحظة صغيرة من حاجات كتير حلوة بينا
                 </p>
-
 
                 <div class="gallery">
 
                     <div class="gallery-card">
-                        <img src="photo1.jpg" alt="">
+                        <img src="./photo1.jpg" alt="">
                     </div>
 
                     <div class="gallery-card">
-                        <img src="photo2.jpg" alt="">
+                        <img src="./photo2.jpg" alt="">
                     </div>
 
                     <div class="gallery-card">
-                        <img src="photo3.jpg" alt="">
+                        <img src="./photo3.jpg" alt="">
                     </div>
 
                     <div class="gallery-card">
-                        <img src="photo4.jpg" alt="">
+                        <img src="./photo4.jpg" alt="">
                     </div>
 
                     <div class="gallery-card">
-                        <img src="photo5.jpg" alt="">
+                        <img src="./photo5.jpg" alt="">
                     </div>
 
                     <div class="gallery-card">
-                        <img src="photo6.jpg" alt="">
+                        <img src="./photo6.jpg" alt="">
                     </div>
 
                 </div>
@@ -1106,9 +970,7 @@ body{
         </section>
 
 
-        <!-- =========================
-             BIG MESSAGE
-        ========================= -->
+        <!-- MESSAGE -->
 
         <section class="message-section">
 
@@ -1136,9 +998,7 @@ body{
         </section>
 
 
-        <!-- =========================
-             FINAL
-        ========================= -->
+        <!-- FINAL -->
 
         <section class="final">
 
@@ -1177,18 +1037,10 @@ body{
 
 <script>
 
-/* =========================
-   SETTINGS
-========================= */
-
 const PASSWORD = "2211";
 
-/*
-    البداية:
-    22 نوفمبر 2024
-    الساعة 11:24 مساءً
-    بتوقيت القاهرة
-*/
+
+/* تاريخ البداية */
 
 const START_YEAR = 2024;
 const START_MONTH = 10;
@@ -1199,51 +1051,29 @@ const START_MINUTE = 24;
 const START_SECOND = 0;
 
 
-/* =========================
-   BIG MESSAGE
-========================= */
+/* الرسالة */
 
 const LOVE_MESSAGE = `انا عارف اني بقالي كتير مش بكتب ليكي بس حبيت اعمل ليكي حاجه هي معموله كامله مخصوص علشانك و عايز اقولك برضو انك حبي الاول و الاخير و عايز اقولك انك سبب انبسطاتي و سر سعادتي في الدنيا كلها بتوحشيني دايما ف كل لحظه و فكل وقت و ف كل لحظه و ف كل دقيقه وجودك في حياتي مش مجرد اتنين بيحبو بعض بجد و خلاص لا انتي حرفيا عرفتيني يعني اي حياه اصلا انتي اللي مخلياني عندي هدف اني اوصلك مهما كانت الدنيا ضيقه بينا و ضيقه معانا انتي الحب كلو و بنتي و حبيبتي و مراتي و صاحبتي و خطيبتتي و كل حاجه حلوه ليا اه ممكن نكون بنتخانق كتير علي حاجات صغيره و حاجات كبيره بس ف الاخر علشان واثقين من حبنا ل بعض ف بقي محدش فينا خايف ان التاني يسيبو علشان فعلا احنا بنحب بعض بحبك و بحب عيونك و بحب ضحكتك و هزارك و خفه دمك و نكشتك اه بتعصبيني و بتخلي العصبيه دي غيره عليكي بس انا ببقي متعصب كدا علشان انا معنديش استعداد حتي لو 1 في المليون انك تبعدي عني دقيقه واحده مش بعرف ولا ازهق منك ولا اشبع منك ولا ان انا اللي هو عادي انك تنامي مثلا زعلانه سواء كان انا السبب او مش انا السبب بس ف الاخر انك مش بيهون عليا ولا بيغمضلي عين غير و انتي نايمه فعلا مبسوطه بقيت بحاول اعمل كل حاجه ف الدنيا اقدر عليها علشان ربنا يكرمنا و نبقي في بيت واحد يارب يا بقيت بدعي ربنا كل ثانيه انو جمعنا ف بيت واحد في اقرب وقت اصل علشان انا نفسي اشبع منك و المشكله لو فضلت عمري كلو قاعد ف وشك مش بتحرك انا لحد م هموت مش هشبع منك انا فعلا بحبك حب غير طبيعي و عمري م حبيتو ل لحد ولا هحبو ل حد غيرك يا نور عيوني و ملاكي و حياتي و كل دنيتي و عمري و عشقي و دمي و كل حاجه ليا بجد ربنا يا بنوتي يديمك ليا و ميحرمنيش منك ابدا و يديمنا ل بعض دايما بنحب بعض و سند ل بعض ل اخر الدنيا و بحبك و هفضل بحبك عمري كلو يا بنوتي اناا عارف انها ماسدج صغيره مش مقامك بس انتي عارفاني مش بعرف اكتب يا روح قلبي بس كل اللي عايز اقولو ليكي ان انا فعلا ولله يا بنتي مش عايز حد غيرك ف حياتي كلها و خلاص هي حياتي اتقفلت كلها عليكي انتي و بس يا نور عيني و ملاكي و كل حاجه حلوه ليا يا نور عيوني انا بقيت بمجرد م ببص ف عيونك بنسي الدنيا و همها و قرفها و حزنها و مش بركز غير ف جمالك يا اجمل حاجه ف الدنيا كلها و بحبك و هفضل بحبك ل اخر يوم ف عمري ♥️♥️♥️♥️♥️.`;
 
 
-/* =========================
-   ELEMENTS
-========================= */
+/* العناصر */
 
-const intro =
-    document.getElementById("intro");
+const intro = document.getElementById("intro");
+const scene = document.getElementById("scene");
 
-const scene =
-    document.getElementById("scene");
+const password = document.getElementById("password");
+const openButton = document.getElementById("openButton");
+const wrongPassword = document.getElementById("wrongPassword");
 
-const password =
-    document.getElementById("password");
+const video = document.getElementById("backgroundVideo");
+const music = document.getElementById("music");
+const musicButton = document.getElementById("musicButton");
 
-const openButton =
-    document.getElementById("openButton");
-
-const wrongPassword =
-    document.getElementById("wrongPassword");
-
-const video =
-    document.getElementById("backgroundVideo");
-
-const music =
-    document.getElementById("music");
-
-const musicButton =
-    document.getElementById("musicButton");
-
-const hearts =
-    document.getElementById("hearts");
-
-const bigMessage =
-    document.getElementById("bigMessage");
+const hearts = document.getElementById("hearts");
+const bigMessage = document.getElementById("bigMessage");
 
 
-/* =========================
-   CAIRO TIME
-========================= */
+/* توقيت القاهرة */
 
 function getCairoDate(){
 
@@ -1252,35 +1082,25 @@ function getCairoDate(){
             "en-US",
             {
                 timeZone:"Africa/Cairo",
-
                 year:"numeric",
                 month:"numeric",
                 day:"numeric",
-
                 hour:"numeric",
                 minute:"numeric",
                 second:"numeric",
-
                 hour12:false
             }
-        ).formatToParts(
-            new Date()
-        );
+        ).formatToParts(new Date());
 
     const values = {};
 
-    parts.forEach(
-        part => {
+    parts.forEach(part => {
 
-            if(part.type !== "literal"){
-
-                values[part.type] =
-                    Number(part.value);
-
-            }
-
+        if(part.type !== "literal"){
+            values[part.type] = Number(part.value);
         }
-    );
+
+    });
 
     return new Date(
         Date.UTC(
@@ -1295,9 +1115,7 @@ function getCairoDate(){
 }
 
 
-/* =========================
-   START DATE
-========================= */
+/* تاريخ البداية */
 
 const startDate =
     new Date(
@@ -1312,9 +1130,7 @@ const startDate =
     );
 
 
-/* =========================
-   OPEN PAGE
-========================= */
+/* فتح الموقع */
 
 function openPage(){
 
@@ -1338,8 +1154,33 @@ function openPage(){
 
     /* VIDEO */
 
-    video.play()
-        .catch(() => {});
+    video.muted = true;
+    video.playsInline = true;
+    video.loop = true;
+
+    const playVideo = () => {
+
+        const promise = video.play();
+
+        if(promise !== undefined){
+            promise.catch(() => {});
+        }
+
+    };
+
+    playVideo();
+
+    video.addEventListener(
+        "canplay",
+        playVideo,
+        {once:true}
+    );
+
+    video.addEventListener(
+        "loadeddata",
+        playVideo,
+        {once:true}
+    );
 
 
     /* MUSIC */
@@ -1359,23 +1200,16 @@ function openPage(){
         });
 
 
-    /* START EFFECTS */
-
     startHearts();
 
     startTyping();
-
-
-    /* COUNTER */
 
     updateCounter();
 
 }
 
 
-/* =========================
-   BUTTON
-========================= */
+/* زر الدخول */
 
 openButton.addEventListener(
     "click",
@@ -1383,27 +1217,21 @@ openButton.addEventListener(
 );
 
 
-/* =========================
-   ENTER KEY
-========================= */
+/* Enter */
 
 password.addEventListener(
     "keydown",
     event => {
 
         if(event.key === "Enter"){
-
             openPage();
-
         }
 
     }
 );
 
 
-/* =========================
-   MUSIC BUTTON
-========================= */
+/* الموسيقى */
 
 musicButton.addEventListener(
     "click",
@@ -1431,14 +1259,11 @@ musicButton.addEventListener(
 );
 
 
-/* =========================
-   COUNTER
-========================= */
+/* العداد */
 
 function updateCounter(){
 
-    const now =
-        getCairoDate();
+    const now = getCairoDate();
 
     let diff =
         Math.max(
@@ -1446,47 +1271,27 @@ function updateCounter(){
             now - startDate
         );
 
-
     const totalSeconds =
-        Math.floor(
-            diff / 1000
-        );
-
+        Math.floor(diff / 1000);
 
     const seconds =
         totalSeconds % 60;
 
-
     const totalMinutes =
-        Math.floor(
-            totalSeconds / 60
-        );
-
+        Math.floor(totalSeconds / 60);
 
     const minutes =
         totalMinutes % 60;
 
-
     const totalHours =
-        Math.floor(
-            totalMinutes / 60
-        );
-
+        Math.floor(totalMinutes / 60);
 
     const hours =
         totalHours % 24;
 
-
     const totalDays =
-        Math.floor(
-            totalHours / 24
-        );
+        Math.floor(totalHours / 24);
 
-
-    /*
-       Calculate calendar years/months/days
-       instead of rough 365-day years.
-    */
 
     let cursor =
         new Date(startDate.getTime());
@@ -1495,8 +1300,7 @@ function updateCounter(){
 
     while(true){
 
-        const next =
-            new Date(cursor);
+        const next = new Date(cursor);
 
         next.setUTCFullYear(
             next.getUTCFullYear() + 1
@@ -1521,8 +1325,7 @@ function updateCounter(){
 
     while(true){
 
-        const next =
-            new Date(cursor);
+        const next = new Date(cursor);
 
         next.setUTCMonth(
             next.getUTCMonth() + 1
@@ -1550,33 +1353,23 @@ function updateCounter(){
         );
 
 
-    document.getElementById("years")
-        .textContent = years;
+    document.getElementById("years").textContent = years;
 
-    document.getElementById("months")
-        .textContent = months;
+    document.getElementById("months").textContent = months;
 
-    document.getElementById("days")
-        .textContent = remainingDays;
+    document.getElementById("days").textContent = remainingDays;
 
-    document.getElementById("hours")
-        .textContent = hours;
+    document.getElementById("hours").textContent = hours;
 
-    document.getElementById("minutes")
-        .textContent = minutes;
+    document.getElementById("minutes").textContent = minutes;
 
-    document.getElementById("seconds")
-        .textContent = seconds;
+    document.getElementById("seconds").textContent = seconds;
 
-    document.getElementById("totalDays")
-        .textContent = totalDays.toLocaleString("ar-EG");
+    document.getElementById("totalDays").textContent =
+        totalDays.toLocaleString("ar-EG");
 
 }
 
-
-/* =========================
-   LIVE COUNTER
-========================= */
 
 setInterval(
     updateCounter,
@@ -1584,9 +1377,7 @@ setInterval(
 );
 
 
-/* =========================
-   TYPING MESSAGE
-========================= */
+/* الكتابة */
 
 let typingStarted = false;
 
@@ -1621,11 +1412,6 @@ function startTyping(){
 
             index++;
 
-            /*
-               سرعة الكتابة
-               كلما قل الرقم أسرع.
-               18 مناسبة للرسالة الطويلة.
-            */
 
             setTimeout(
                 type,
@@ -1653,9 +1439,7 @@ function startTyping(){
 }
 
 
-/* =========================
-   HEARTS
-========================= */
+/* القلوب */
 
 let heartInterval = null;
 
@@ -1664,8 +1448,8 @@ function createHeart(){
     const heart =
         document.createElement("div");
 
-    heart.className =
-        "heart";
+    heart.className = "heart";
+
 
     const heartsList = [
         "❤️",
@@ -1675,6 +1459,7 @@ function createHeart(){
         "💘",
         "♥️"
     ];
+
 
     heart.textContent =
         heartsList[
@@ -1701,16 +1486,12 @@ function createHeart(){
         duration + "s";
 
 
-    hearts.appendChild(
-        heart
-    );
+    hearts.appendChild(heart);
 
 
     setTimeout(
         () => {
-
             heart.remove();
-
         },
         duration * 1000 + 500
     );
@@ -1722,6 +1503,7 @@ function startHearts(){
 
     if(heartInterval)
         return;
+
 
     for(let i = 0; i < 8; i++){
 
@@ -1742,9 +1524,7 @@ function startHearts(){
 }
 
 
-/* =========================
-   VIDEO EVENTS
-========================= */
+/* VIDEO ERROR */
 
 video.addEventListener(
     "error",
@@ -1757,6 +1537,8 @@ video.addEventListener(
     }
 );
 
+
+/* MUSIC ERROR */
 
 music.addEventListener(
     "error",
